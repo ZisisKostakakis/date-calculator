@@ -52,8 +52,20 @@ export const getApiUrl = (): string => {
   return "";
 };
 
+// Max valid day for a given month (1-indexed)
+export function getMaxDay(month: number): number {
+  if (month === 2) return 29;
+  if ([4, 6, 9, 11].includes(month)) return 30;
+  return 31;
+}
+
 // Local storage keys
 export const STORAGE_KEY_PAIRS = "date-calc-pairs";
+export const STORAGE_KEY_ANCHOR_MONTH = "date-calc-anchor-month";
+export const STORAGE_KEY_ANCHOR_DAY = "date-calc-anchor-day";
+export const STORAGE_KEY_MIN_DAYS = "date-calc-min-days";
+export const STORAGE_KEY_MERGE_OVERLAPS = "date-calc-merge-overlaps";
+export const STORAGE_KEY_SHOW_HEATMAP = "date-calc-show-heatmap";
 
 // Animation durations (ms)
 export const TRANSITION_DURATION = 300;

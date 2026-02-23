@@ -1,5 +1,7 @@
 // Type definitions for Date Calculator application
 
+export interface Pair { start: string; end: string; id?: string }
+
 export type DatePair = [string, string];
 
 export interface CalculateRequest {
