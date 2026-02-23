@@ -66,7 +66,7 @@ export default function RangeRow({ p, idx, onDuplicate, onRemove, onChange }: Pr
           <input
             ref={inputRef}
             type="text"
-            placeholder="Select start \u2192 end"
+            placeholder="Select date range"
             className="w-full sm:min-w-[260px] border border-[var(--border)] rounded-lg px-2.5 py-2.5 sm:py-2 bg-[var(--input-bg)] text-[var(--text)] placeholder:text-[var(--muted-text)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)] text-base sm:text-sm"
           />
         </label>
