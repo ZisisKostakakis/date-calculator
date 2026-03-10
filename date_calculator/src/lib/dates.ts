@@ -49,6 +49,17 @@ export function mergePairs(inp: Pair[]): Pair[] {
   return merged;
 }
 
+export function getWorkingDaysBetween(start: Date, end: Date): number {
+  let count = 0;
+  const cur = new Date(start);
+  while (cur <= end) {
+    const day = cur.getDay();
+    if (day !== 0 && day !== 6) count++;
+    cur.setDate(cur.getDate() + 1);
+  }
+  return count;
+}
+
 export function applyPreset(val: string, anchorMonth = 9, anchorDay = 17): Pair | null {
   const today = new Date();
   const am = anchorMonth - 1; // 0-indexed month
