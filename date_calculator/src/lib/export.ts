@@ -129,6 +129,12 @@ export function exportPDF(result: CalculateResponse, config: ExportConfig) {
   );
 }
 
+export function exportToMarkdown(pairs: Pair[], totals: Record<string, number>): string {
+  const years = Object.keys(totals).sort();
+  const rows = years.map((y) => `| ${y} | ${totals[y]} |`);
+  return ["| Period | Days |", "| --- | --- |", ...rows].join("\n");
+}
+
 export function exportCSV(result: CalculateResponse, minDays: number) {
   const years = Object.keys(result.totals || {}).sort();
   const rows: string[] = ["Period,Days,Total Days in Period,Percentage,Pass/Fail"];
