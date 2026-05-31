@@ -66,6 +66,27 @@ export const STORAGE_KEY_ANCHOR_DAY = "date-calc-anchor-day";
 export const STORAGE_KEY_MIN_DAYS = "date-calc-min-days";
 export const STORAGE_KEY_MERGE_OVERLAPS = "date-calc-merge-overlaps";
 export const STORAGE_KEY_SHOW_HEATMAP = "date-calc-show-heatmap";
+export const STORAGE_KEY_HEATMAP_PALETTE = "date-calc-heatmap-palette";
+
+// Heatmap colour palettes. The 'cb-safe' palette uses orange + blue
+// (deuteranopia/protanopia friendly) instead of the default red/green-leaning
+// accent so users with the most common colour-vision deficiencies can still
+// distinguish active from empty cells.
+export type HeatmapPalette = "default" | "cb-safe";
+export const HEATMAP_PALETTES: Record<HeatmapPalette, { active: string; empty: string; activeText: string; emptyText: string }> = {
+  default: {
+    active: "var(--accent)",
+    empty: "var(--heat-empty)",
+    activeText: "#0e0e0e",
+    emptyText: "var(--muted-text)",
+  },
+  "cb-safe": {
+    active: "#e69f00",          // Wong/Okabe orange
+    empty: "#56b4e91a",          // Wong/Okabe sky blue at 10% alpha
+    activeText: "#0e0e0e",
+    emptyText: "var(--muted-text)",
+  },
+};
 
 // Animation durations (ms)
 export const TRANSITION_DURATION = 300;
