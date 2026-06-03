@@ -1,5 +1,6 @@
 import React from "react";
 import { fmt } from "@/lib/dates";
+import { HEATMAP_PALETTES, HeatmapPalette } from "@/lib/constants";
 
 interface Props {
   periodKey: string;
@@ -7,12 +8,14 @@ interface Props {
   showHeatmap: boolean;
   anchorMonth: number;
   anchorDay: number;
+  palette?: HeatmapPalette;
 }
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-export default function Heatmap({ periodKey, heat, showHeatmap, anchorMonth, anchorDay }: Props) {
+export default function Heatmap({ periodKey, heat, showHeatmap, anchorMonth, anchorDay, palette = "default" }: Props) {
   if (!heat || !showHeatmap) return null;
+  const colors = HEATMAP_PALETTES[palette] ?? HEATMAP_PALETTES.default;
   const [startYear] = periodKey.split("-").map((n) => parseInt(n, 10));
   const start = new Date(startYear, anchorMonth - 1, anchorDay);
   const end = new Date(startYear + 1, anchorMonth - 1, anchorDay - 1);
@@ -48,11 +51,11 @@ export default function Heatmap({ periodKey, heat, showHeatmap, anchorMonth, anc
         <div
           key={iso}
           title={iso}
-          className={`w-4 h-4 rounded-sm text-[8px] leading-4 text-center ${
-            active
-              ? "bg-[var(--accent)] text-[#0e0e0e] font-bold"
-              : "bg-[var(--heat-empty)] text-[var(--muted-text)]"
-          }`}
+          className={`w-4 h-4 rounded-sm text-[8px] leading-4 text-center ${active ? "font-bold" : ""}`}
+          style={{
+            backgroundColor: active ? colors.active : colors.empty,
+            color: active ? colors.activeText : colors.emptyText,
+          }}
         >
           {it.getDate()}
         </div>

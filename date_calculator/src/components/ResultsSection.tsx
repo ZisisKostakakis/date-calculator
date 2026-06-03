@@ -1,6 +1,7 @@
 import React from "react";
 import type { CalculateResponse } from "@/types";
 import PeriodCard from "./PeriodCard";
+import { HeatmapPalette } from "@/lib/constants";
 
 interface Props {
   result: CalculateResponse | null;
@@ -12,11 +13,13 @@ interface Props {
   onDownloadCSV: () => void;
   onRetry: () => void;
   message: string;
+  heatmapPalette?: HeatmapPalette;
 }
 
 export default function ResultsSection({
   result, minDays, showHeatmap, anchorMonth, anchorDay,
   onDownloadPDF, onDownloadCSV, onRetry, message,
+  heatmapPalette,
 }: Props) {
   return (
     <div className="mt-6 sm:mt-8">
@@ -176,6 +179,7 @@ export default function ResultsSection({
                         showHeatmap={showHeatmap}
                         anchorMonth={anchorMonth}
                         anchorDay={anchorDay}
+                        palette={heatmapPalette}
                       />
                     );
                   })}

@@ -1,5 +1,6 @@
 import React from "react";
 import Heatmap from "./Heatmap";
+import { HeatmapPalette } from "@/lib/constants";
 
 interface Props {
   periodKey: string;
@@ -10,9 +11,10 @@ interface Props {
   showHeatmap: boolean;
   anchorMonth: number;
   anchorDay: number;
+  palette?: HeatmapPalette;
 }
 
-export default function PeriodCard({ periodKey, days, denom, pass, heat, showHeatmap, anchorMonth, anchorDay }: Props) {
+export default function PeriodCard({ periodKey, days, denom, pass, heat, showHeatmap, anchorMonth, anchorDay, palette }: Props) {
   const pct = Math.min(100, Math.round((days / denom) * 100));
 
   return (
@@ -45,7 +47,7 @@ export default function PeriodCard({ periodKey, days, denom, pass, heat, showHea
           style={{ width: `${pct}%` }}
         />
       </div>
-      <Heatmap periodKey={periodKey} heat={heat} showHeatmap={showHeatmap} anchorMonth={anchorMonth} anchorDay={anchorDay} />
+      <Heatmap periodKey={periodKey} heat={heat} showHeatmap={showHeatmap} anchorMonth={anchorMonth} anchorDay={anchorDay} palette={palette} />
     </div>
   );
 }
