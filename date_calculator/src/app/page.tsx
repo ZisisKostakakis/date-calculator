@@ -10,10 +10,12 @@ import {
   STORAGE_KEY_MIN_DAYS,
   STORAGE_KEY_MERGE_OVERLAPS,
   STORAGE_KEY_SHOW_HEATMAP,
+  STORAGE_KEY_HEATMAP_PALETTE,
   DEFAULT_ANCHOR_MONTH,
   DEFAULT_ANCHOR_DAY,
   DEFAULT_MIN_DAYS,
   DEFAULT_MERGE_OVERLAPS,
+  HeatmapPalette,
 } from "@/lib/constants";
 import { dedupePairs, mergePairs } from "@/lib/dates";
 import { exportPDF, exportCSV } from "@/lib/export";
@@ -36,6 +38,11 @@ export default function Home() {
   const [minDays, setMinDays] = useLocalStorage<number>(STORAGE_KEY_MIN_DAYS, DEFAULT_MIN_DAYS);
   const [mergeOverlaps, setMergeOverlaps] = useLocalStorage<boolean>(STORAGE_KEY_MERGE_OVERLAPS, DEFAULT_MERGE_OVERLAPS);
   const [showHeatmap, setShowHeatmap] = useLocalStorage<boolean>(STORAGE_KEY_SHOW_HEATMAP, true);
+  const [heatmapPalette, setHeatmapPalette] = useLocalStorage<HeatmapPalette>(STORAGE_KEY_HEATMAP_PALETTE, "default");
+  const toggleColorBlindPalette = useCallback(
+    () => setHeatmapPalette((p) => (p === "cb-safe" ? "default" : "cb-safe")),
+    [setHeatmapPalette],
+  );
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -114,8 +121,10 @@ export default function Home() {
       <ConfigPanel
         anchorMonth={anchorMonth} anchorDay={anchorDay} minDays={minDays}
         mergeOverlaps={mergeOverlaps} showHeatmap={showHeatmap}
+        colorBlindHeatmap={heatmapPalette === "cb-safe"}
         setAnchorMonth={setAnchorMonth} setAnchorDay={setAnchorDay} setMinDays={setMinDays}
         setMergeOverlaps={setMergeOverlaps} setShowHeatmap={setShowHeatmap}
+        toggleColorBlindHeatmap={toggleColorBlindPalette}
       />
       <DateRangeList
         pairs={pairs}
@@ -130,6 +139,7 @@ export default function Home() {
           anchorMonth={anchorMonth} anchorDay={anchorDay}
           onDownloadPDF={handleDownloadPDF} onDownloadCSV={handleDownloadCSV}
           onRetry={retry} message={message}
+          heatmapPalette={heatmapPalette}
         />
       </div>
       {toastMsg && <Toast message={toastMsg} onDismiss={() => setToastMsg(null)} />}

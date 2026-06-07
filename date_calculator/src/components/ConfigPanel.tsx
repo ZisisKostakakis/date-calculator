@@ -8,16 +8,19 @@ interface Props {
   minDays: number;
   mergeOverlaps: boolean;
   showHeatmap: boolean;
+  colorBlindHeatmap?: boolean;
   setAnchorMonth: (v: number) => void;
   setAnchorDay: (v: number) => void;
   setMinDays: (v: number) => void;
   setMergeOverlaps: (v: boolean) => void;
   setShowHeatmap: (v: boolean) => void;
+  toggleColorBlindHeatmap?: () => void;
 }
 
 export default function ConfigPanel({
-  anchorMonth, anchorDay, minDays, mergeOverlaps, showHeatmap,
+  anchorMonth, anchorDay, minDays, mergeOverlaps, showHeatmap, colorBlindHeatmap,
   setAnchorMonth, setAnchorDay, setMinDays, setMergeOverlaps, setShowHeatmap,
+  toggleColorBlindHeatmap,
 }: Props) {
   const [expanded, setExpanded] = useState(false);
 
@@ -190,6 +193,17 @@ export default function ConfigPanel({
                       />
                       Show heatmap
                     </label>
+                    {toggleColorBlindHeatmap && (
+                      <label className="text-sm inline-flex items-center gap-2 text-[var(--text)] font-medium cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={!!colorBlindHeatmap}
+                          onChange={toggleColorBlindHeatmap}
+                          className="size-5 sm:size-4 cursor-pointer accent-[var(--accent)]"
+                        />
+                        Colour-blind palette
+                      </label>
+                    )}
                   </div>
                 </div>
               </div>
